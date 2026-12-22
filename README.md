@@ -1,66 +1,90 @@
-\# 📧 Brand-Based Email Dispatcher (Google Apps Script)
+# Automação de Distribuição de Briefings — Google Apps Script
 
+Solução desenvolvida para automatizar o processamento e o envio de briefings de campanhas por e-mail, utilizando informações estruturadas em formulários e planilhas do Google Workspace.
 
+## Contexto do projeto
 
-\## Visão Geral
+Desenvolvido a partir de uma necessidade operacional real, o sistema automatiza a distribuição de briefings de campanhas, centralizando informações e direcionando comunicações aos responsáveis conforme regras de negócio predefinidas.
 
+## Funcionalidades
 
+- Processamento automático de respostas de formulários.
+- Identificação e agrupamento de marcas.
+- Seleção de destinatários conforme o tipo de comunicação.
+- Geração dinâmica de e-mails em HTML.
+- Formatação automática de datas e prazos.
+- Organização de links para materiais de referência e anexos.
+- Tratamento de observações complementares.
+- Reenvio manual do último briefing registrado.
+- Configuração centralizada de destinatários e parâmetros.
 
-Este projeto é uma automação desenvolvida em \*\*Google Apps Script (JavaScript)\*\* para o \*\*envio de comunicações por e-mail com base em regras de negócio\*\*, como marca, área ou qualquer outro critério definido nos dados de entrada.
+## Arquitetura da solução
 
+```text
+       Google Forms
+             ↓
+       Google Sheets
+             ↓
+  Gatilho do Google Apps Script
+             ↓
+  Processamento do briefing
+             ↓
+  Aplicação das regras de negócio
+             ↓
+  Composição da mensagem HTML
+             ↓
+      Envio via MailApp
+```
 
+## Tecnologias utilizadas
 
-A solução tem como objetivo \*\*eliminar o direcionamento manual de comunicações\*\*, garantindo que cada informação chegue automaticamente às pessoas corretas, de forma organizada, padronizada e escalável.
+| Tecnologia | Aplicação |
+|---|---|
+| Google Apps Script | Automação e processamento |
+| Google Forms | Recebimento de informações |
+| Google Sheets | Armazenamento de dados |
+| JavaScript | Regras de negócio |
+| HTML | Composição das mensagens |
+| MailApp | Envio automatizado de e-mails |
 
+## Estrutura do projeto
 
+```text
+envio-automatizado-de-email-appsscript/
+├── mock/
+│   └── exemplo-planilha.csv
+├── src/
+│   ├── ambienteDeTestes.gs
+│   ├── appsscript.json
+│   ├── brand_service.gs
+│   ├── briefing_service.gs
+│   ├── config.gs
+│   ├── date_utils.gs
+│   ├── email_service.gs
+│   ├── sheet_service.gs
+│   ├── template_service.gs
+│   ├── text_utils.gs
+│   └── trigger.gs
+└── README.md
+```
 
----
+A estrutura modular separa as responsabilidades de leitura, processamento, formatação, configuração e envio, facilitando a manutenção e adaptação para diferentes contextos operacionais.
 
+## Benefícios da solução
 
+- Redução de atividades manuais.
+- Padronização das comunicações.
+- Centralização das regras de distribuição.
+- Agilidade no compartilhamento de briefings.
+- Redução do risco de direcionamento incorreto.
 
-\## 🎯 Problema Resolvido
+## Status do projeto
 
+**Implementado, entregue e em utilização no ambiente corporativo.**
 
+## Autor
 
-Em operações que lidam com múltiplas marcas, áreas ou frentes de trabalho, é comum que comunicações importantes sejam:
+**Thalles Teixeira**  
+Analista de Sistemas Jr. | Automação de Processos e Integrações
 
-
-
-\- Enviadas para pessoas erradas  
-
-\- Esquecidas ou duplicadas  
-
-\- Centralizadas em processos manuais suscetíveis a erro  
-
-
-
-Este projeto resolve esse cenário ao \*\*automatizar o envio de e-mails com base em regras pré-definidas\*\*, reduzindo falhas humanas e aumentando a confiabilidade do fluxo de comunicação.
-
-
-
----
-
-
-
-\## 🧠 Como Funciona
-
-
-
-1\. O sistema recebe dados estruturados (ex.: vindos de uma planilha ou formulário)
-
-2\. Um campo-chave (ex.: \*\*marca\*\*, \*\*categoria\*\* ou \*\*tipo de comunicação\*\*) é analisado
-
-3\. O código identifica qual grupo de pessoas deve receber aquela informação
-
-4\. Um e-mail em \*\*HTML\*\* é montado dinamicamente
-
-5\. O envio é feito automaticamente para os destinatários corretos
-
-
-
-> 🔹 Cada comunicação é enviada apenas para quem realmente precisa recebê-la.
-
-
-
----
-
+[LinkedIn](https://www.linkedin.com/in/thalles-teixeira-9597202a4/)
